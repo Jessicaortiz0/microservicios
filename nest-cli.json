@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json.schemastore.org/nest-cli",
+  "collection": "@nestjs/schematics",
+  "sourceRoot": "apps/api-gateway/src",
+  "compilerOptions": {
+    "deleteOutDir": true,
+    "webpack": true,
+    "tsConfigPath": "tsconfig.json"
+  },
+  "monorepo": true,
+  "root": "apps/api-gateway",
+  "projects": {
+    "api-gateway": {
+      "type": "application",
+      "root": "apps/api-gateway",
+      "entryFile": "main",
+      "sourceRoot": "apps/api-gateway/src",
+      "compilerOptions": {
+        "tsConfigPath": "apps/api-gateway/tsconfig.app.json"
+      }
+    },
+    "usuarios-service": {
+      "type": "application",
+      "root": "apps/usuarios-service",
+      "entryFile": "main",
+      "sourceRoot": "apps/usuarios-service/src",
+      "compilerOptions": {
+        "tsConfigPath": "apps/usuarios-service/tsconfig.app.json"
+      }
+    },
+    "matchs-service": {
+      "type": "application",
+      "root": "apps/matchs-service",
+      "entryFile": "main",
+      "sourceRoot": "apps/matchs-service/src",
+      "compilerOptions": {
+        "tsConfigPath": "apps/matchs-service/tsconfig.app.json"
+      }
+    },
+    "chats-service": {
+      "type": "application",
+      "root": "apps/chats-service",
+      "entryFile": "main",
+      "sourceRoot": "apps/chats-service/src",
+      "compilerOptions": {
+        "tsConfigPath": "apps/chats-service/tsconfig.app.json"
+      }
+    },
+    "shared": {
+      "type": "library",
+      "root": "libs/shared",
+      "entryFile": "index",
+      "sourceRoot": "libs/shared/src",
+      "compilerOptions": {
+        "tsConfigPath": "libs/shared/tsconfig.lib.json"
+      }
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "name": "backend-microservicios-citas",
+  "version": "0.0.1",
+  "description": "NestJS Microservices Architecture",
+  "author": "",
+  "private": true,
+  "license": "UNLICENSED",
+  "scripts": {
+    "build": "nest build",
+    "format": "prettier --write \"apps/**/*.ts\" \"libs/**/*.ts\"",
+    "start:gateway": "nest start api-gateway --watch",
+    "start:usuarios": "nest start usuarios-service --watch",
+    "start:matchs": "nest start matchs-service --watch",
+    "start:chats": "nest start chats-service --watch",
+    "start:all": "concurrently \"npm run start:gateway\" \"npm run start:usuarios\" \"npm run start:matchs\" \"npm run start:chats\"",
+    "prisma:generate:usuarios": "prisma generate --schema=prisma-usuarios/schema.prisma",
+    "prisma:generate:matchs": "prisma generate --schema=prisma-matchs/schema.prisma",
+    "prisma:generate:chats": "prisma generate --schema=prisma-chats/schema.prisma",
+    "prisma:generate:all": "npm run prisma:generate:usuarios && npm run prisma:generate:matchs && npm run prisma:generate:chats"
+  },
+  "dependencies": {
+    "@nestjs/common": "^10.0.0",
+    "@nestjs/core": "^10.0.0",
+    "@nestjs/microservices": "^10.0.0",
+    "@nestjs/config": "^3.0.0",
+    "@nestjs/platform-express": "^10.0.0",
+    "@prisma/client": "6.19.3",
+    "reflect-metadata": "^0.2.0",
+    "rxjs": "^7.8.1"
+  },
+  "devDependencies": {
+    "@nestjs/cli": "^10.0.0",
+    "@nestjs/schematics": "^10.0.0",
+    "@types/express": "^4.17.17",
+    "@types/node": "^20.3.1",
+    "concurrently": "^8.2.0",
+    "prisma": "6.19.3",
+    "typescript": "^5.1.3"
+  }
+}

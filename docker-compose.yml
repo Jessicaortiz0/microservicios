@@ -1,0 +1,88 @@
+version: '3.8'
+
+services:
+  # ==========================================
+  # BASES DE DATOS (Una por Microservicio)
+  # ==========================================
+  db-usuarios:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: root
+      POSTGRES_PASSWORD: rootpassword
+      POSTGRES_DB: db_usuarios
+    ports:
+      - "5432:5432"
+    volumes:
+      - db-usuarios-data:/var/lib/postgresql/data
+
+  db-matchs:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: root
+      POSTGRES_PASSWORD: rootpassword
+      POSTGRES_DB: db_matchs
+    ports:
+      - "5433:5432"
+    volumes:
+      - db-matchs-data:/var/lib/postgresql/data
+
+  db-chats:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: root
+      POSTGRES_PASSWORD: rootpassword
+      POSTGRES_DB: db_chats
+    ports:
+      - "5434:5432"
+    volumes:
+      - db-chats-data:/var/lib/postgresql/data
+
+  # ==========================================
+  # MICROSERVICIOS Y API GATEWAY
+  # ==========================================
+  api-gateway:
+    build:
+      context: .
+      args:
+        APP_NAME: api-gateway
+    ports:
+      - "3000:3000"
+    depends_on:
+      - usuarios-service
+      - matchs-service
+      - chats-service
+
+  usuarios-service:
+    build:
+      context: .
+      args:
+        APP_NAME: usuarios-service
+    environment:
+      DATABASE_URL: "postgresql://root:rootpassword@db-usuarios:5432/db_usuarios?schema=public"
+    depends_on:
+      - db-usuarios
+
+  matchs-service:
+    build:
+      context: .
+      args:
+        APP_NAME: matchs-service
+    environment:
+      DATABASE_URL: "postgresql://root:rootpassword@db-matchs:5432/db_matchs?schema=public"
+    depends_on:
+      - db-matchs
+
+  chats-service:
+    build:
+      context: .
+      args:
+        APP_NAME: chats-service
+    environment:
+      DATABASE_URL: "postgresql://root:rootpassword@db-chats:5432/db_chats?schema=public"
+    depends_on:
+      - db-chats
+
+volumes:
+  db-usuarios-data:
+  db-matchs-data:
+  db-chats-data:
