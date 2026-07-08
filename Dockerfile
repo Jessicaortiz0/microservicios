@@ -2,6 +2,8 @@ FROM node:20-alpine
 
 # Argumento para saber qué app construir (api-gateway, usuarios-service, etc.)
 ARG APP_NAME
+ARG APP_PATH
+ENV APP_PATH=${APP_PATH}
 ENV APP_NAME=${APP_NAME}
 
 WORKDIR /usr/src/app
@@ -16,4 +18,4 @@ COPY . .
 
 RUN npm run build ${APP_NAME}
 
-CMD ["node", "dist/apps/${APP_NAME}/main"]
+CMD ["node", "dist/${APP_PATH}/main"]
